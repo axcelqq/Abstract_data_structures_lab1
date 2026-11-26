@@ -23,6 +23,8 @@ void removeHead(SList& lst);    // удаление из начала
 void removeTail(SList& lst);    // удаление из конца
 void removeAfterHead(SList& lst);   // удаление после головы
 void removeBeforeTail(SList& lst);  // удаление перед хвостом
+void removeBeforeValue(SList& lst, const std::string& val);   // удаление перед значением
+void removeAfterValue(SList& lst, const std::string& val);    // удаление после значения
 void removeByValue(SList& lst, const std::string& val);    // удаление первого найденного элемента по значению
 int searchByValue(const SList& lst, const std::string& val);   // поиск элемента по значению (возвращает индекс или -1)
 void readForward(const SList& lst);     // вывод списка в прямом порядке

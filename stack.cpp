@@ -13,13 +13,20 @@ void push(Stack& st, const std::string& val) {     // добавление на 
     ++st.size;
 }
 
-void pop(Stack& st) {    // удаление с вершины (pop)
-    if (!st.top) return;
+std::string pop(Stack& st, bool* ok = nullptr) {    // извлечение с вершины (pop) — возвращает элемент
+    if (!st.top) {                                  // стек пуст
+        if (ok) *ok = false;
+        return "";
+    }
     StackNode* tmp = st.top;
+    std::string val = tmp->data;                    // запоминаем значение до удаления узла
     st.top = st.top->next;
     delete tmp;
     --st.size;
+    if (ok) *ok = true;
+    return val;
 }
+
 
 std::string peek(const Stack& st) {      // получение значения вершины без удаления (peek)
     return (st.top) ? st.top->data : " ";

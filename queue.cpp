@@ -17,14 +17,21 @@ void push(Queue& q, const std::string& val) {      // добавление в к
     ++q.size;
 }
 
-void pop(Queue& q) {
-    if (!q.front) return;
+std::string pop(Queue& q, bool* ok) {    // извлечение из начала (pop) — возвращает элемент
+    if (!q.front) {                      // очередь пуста
+        if (ok) *ok = false;
+        return "";
+    }
     QueueNode* tmp = q.front;
+    std::string val = tmp->data;         // запоминаем значение до удаления узла
     q.front = q.front->next;
-    if (!q.front) q.rear = nullptr;     // если очередь стала пустой, обнуляем конец
+    if (!q.front) q.rear = nullptr;      // если очередь стала пустой, обнуляем конец
     delete tmp;
     --q.size;
+    if (ok) *ok = true;
+    return val;
 }
+
 
 std::string frontVal(const Queue& q) {      // удаление из начала
     return (q.front) ? q.front->data : " ";

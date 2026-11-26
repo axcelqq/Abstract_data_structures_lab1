@@ -125,6 +125,37 @@ int searchByValue(const SList& lst, const std::string& val) {   // поиск э
     return -1;
 }
 
+void removeBeforeValue(SList& lst, const std::string& val) {   // удаление перед значением
+    if (!lst.head) return;
+    SNode* cur      = lst.head;    // узел с искомым значением
+    SNode* prev     = nullptr;     // узел перед ним (его удаляем)
+    SNode* prevPrev = nullptr;     // узел перед удаляемым
+    while (cur && cur->data != val) {
+        prevPrev = prev;
+        prev = cur;
+        cur = cur->next;
+    }
+    if (!cur || !prev) return;     // значение не найдено или стоит в голове — перед ним никого нет
+
+    if (prevPrev) prevPrev->next = cur;   // перекидываем ссылку через удаляемый
+    else lst.head = cur;                  // удаляли голову — обновляем голову
+    delete prev;
+    --lst.size;
+}
+
+void removeAfterValue(SList& lst, const std::string& val) {    // удаление после значения
+    SNode* cur = lst.head;
+    while (cur && cur->data != val)      // ищем узел с искомым значением
+        cur = cur->next;
+    if (!cur || !cur->next) return;       // не найдено или после него никого нет
+
+    SNode* tmp = cur->next;               // узел, который удаляем
+    cur->next = tmp->next;
+    delete tmp;
+    --lst.size;
+}
+
+
 void readForward(const SList& lst) {     // вывод списка в прямом порядке
     SNode* cur = lst.head;
     while (cur) {

@@ -23,6 +23,9 @@ void removeHead(DList& lst);    // удаление из начала
 void removeTail(DList& lst);    // удаление из конца
 void removeAfterHead(DList& lst);   // удаление после головы
 void removeBeforeTail(DList& lst);  // удаление перед хвостом
+void removeBeforeValue(DList& lst, const std::string& val);   // удаление элемента перед значением
+void removeAfterValue(DList& lst, const std::string& val);    // удаление элемента после значения
+
 void removeByValue(DList& lst, const std::string& val);    // удаление по значению
 int searchByValue(const DList& lst, const std::string& val);   // поиск по значению (возвращает индекс или -1)
 void readForward(const DList& lst);     // вывод списка в прямом порядке

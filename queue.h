@@ -15,7 +15,7 @@ struct Queue {
 
 void initQueue(Queue& q);
 void push(Queue& q, const std::string& val);   // добавление в конец (push/enqueue)
-void pop(Queue& q);     // удаление из начала (pop/dequeue)
+std::string pop(Queue& q, bool* ok = nullptr);    // удаление из начала (pop/dequeue)
 std::string frontVal(const Queue& q);   // получение значения начала без удаления
 void readQueue(const Queue& q);     // вывод всех элементов очереди (от начала к концу)
 void destroyQueue(Queue& q);

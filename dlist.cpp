@@ -88,6 +88,47 @@ void removeBeforeTail(DList& lst) {     // удаление перед хвос�
     --lst.size;
 }
 
+void removeBeforeValue(DList& lst, const std::string& val) {   // удаление элемента перед значением
+    // ищем узел с искомым значением
+    DNode* cur = lst.head;
+    while (cur && cur->data != val)
+        cur = cur->next;
+    if (!cur || !cur->prev) return;   // значение не найдено или перед ним никого нет — ничего не делаем
+
+    DNode* tmp = cur->prev;           // узел, который удаляем
+    // перекидываем ссылки: предыдущий удалаемого теперь связан с cur
+    if (tmp->prev) {
+        tmp->prev->next = cur;
+        cur->prev = tmp->prev;
+    } else {
+        // удаляли голову — сдвигаем голову
+        lst.head = cur;
+        cur->prev = nullptr;
+    }
+    delete tmp;
+    --lst.size;
+}
+
+void removeAfterValue(DList& lst, const std::string& val) {    // удаление элемента после значения
+    DNode* cur = lst.head;
+    while (cur && cur->data != val)
+        cur = cur->next;
+    if (!cur || !cur->next) return;   // значение не найдено или после него никого нет — ничего не делаем
+
+    DNode* tmp = cur->next;           // узел, который удаляем
+    if (tmp->next) {
+        tmp->next->prev = cur;
+        cur->next = tmp->next;
+    } else {
+        // удаляли хвост — сдвигаем хвост
+        lst.tail = cur;
+        cur->next = nullptr;
+    }
+    delete tmp;
+    --lst.size;
+}
+
+
 void removeByValue(DList& lst, const std::string& val) {    // удаление по значению
     DNode* cur = lst.head;
     while (cur && cur->data != val)

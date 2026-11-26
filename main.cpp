@@ -89,6 +89,14 @@ bool processCommand(const char* line, Registry& reg, const char* filename) {
         Entry* e = regGetOrCreate(reg, w[1], 'F');
         if (e) { addTail(e->fl, std::string(w[2])); changed = true; }
     }
+    else if (strcmp(cmd, "FADDAH") == 0 && n >= 3) { // перед головой
+        Entry* e = regGetOrCreate(reg, w[1], 'L');
+        if (e) { addAfterHead(e->dl, std::string(w[2])); changed = true; }
+    }
+    else if (strcmp(cmd, "FADDBT") == 0 && n >= 3) {
+        Entry* e = regGetOrCreate(reg, w[1], 'L');
+        if (e) { addBeforeTail(e->dl, std::string(w[2])); changed = true; }
+    }
     else if (strcmp(cmd, "FADDH") == 0 && n >= 3) {
         Entry* e = regGetOrCreate(reg, w[1], 'F');
         if (e) { addHead(e->fl, std::string(w[2])); changed = true; }
@@ -130,6 +138,14 @@ bool processCommand(const char* line, Registry& reg, const char* filename) {
         Entry* e = regGetOrCreate(reg, w[1], 'L');
         if (e) { addTail(e->dl, std::string(w[2])); changed = true; }
     }
+    else if (strcmp(cmd, "LADDAH") == 0 && n >= 3) {
+        Entry* e = regGetOrCreate(reg, w[1], 'L');
+        if (e) { addAfterHead(e->dl, std::string(w[2])); changed = true; }
+    }
+    else if (strcmp(cmd, "LADDBF") == 0 && n >= 3) {
+        Entry* e = regGetOrCreate(reg, w[1], 'L');
+        if (e) { addBeforeTail(e->dl, std::string(w[2])); changed = true; }
+    }
     else if (strcmp(cmd, "LADDH") == 0 && n >= 3) {
         Entry* e = regGetOrCreate(reg, w[1], 'L');
         if (e) { addHead(e->dl, std::string(w[2])); changed = true; }
@@ -144,6 +160,17 @@ bool processCommand(const char* line, Registry& reg, const char* filename) {
         if (e && e->type == 'L') { removeHead(e->dl); changed = true; }
         else cout << "ERROR: doubly list '" << w[1] << "' not found\n";
     }
+    else if (strcmp(cmd, "LDELBEFORE") == 0 && n >= 3) {
+    Entry* e = regFind(reg, w[1]);
+    if (e && e->type == 'L') { removeBeforeValue(e->dl, std::string(w[2])); changed = true; }
+    else cout << "ERROR: doubly list '" << w[1] << "' not found\n";
+    }
+    else if (strcmp(cmd, "LDELAFTER") == 0 && n >= 3) {
+    Entry* e = regFind(reg, w[1]);
+    if (e && e->type == 'L') { removeAfterValue(e->dl, std::string(w[2])); changed = true; }
+    else cout << "ERROR: doubly list '" << w[1] << "' not found\n";
+    }
+
     else if (strcmp(cmd, "LDELT") == 0 && n >= 2) {
         Entry* e = regFind(reg, w[1]);
         if (e && e->type == 'L') { removeTail(e->dl); changed = true; }
