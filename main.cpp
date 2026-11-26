@@ -251,37 +251,35 @@ bool processCommand(const char* line, Registry& reg, const char* filename) {
     }
 
     // T : полное бинарное дерево
-    // 1. Добавление элемента (по таблице: TINSERT)
     else if (strcmp(cmd, "TINSERT") == 0 && n >= 2) {
         const char* name = (n >= 3) ? w[1] : "mytree";
         const char* val  = (n >= 3) ? w[2] : w[1];
         Entry* e = regGetOrCreate(reg, name, 'T');
         if (e) { e->tr.insert(std::string(val)); changed = true; }
     }
-    
-    // 2. Поиск/Чтение элемента (по таблице: TGET, по скриншоту методички: ISMEMBER)
+
+// 2. Поиск/Чтение элемента (TGET / ISMEMBER)
     else if ((strcmp(cmd, "TGET") == 0 || strcmp(cmd, "ISMEMBER") == 0) && n >= 2) {
         const char* name = (n >= 3) ? w[1] : "mytree";
         const char* val  = (n >= 3) ? w[2] : w[1];
         Entry* e = regFind(reg, name);
         if (e && e->type == 'T') {
-            // Если найден — TRUE, иначе FALSE
-            bool found = (e->tr.search(std::string(val)) != -1);
+            bool found = e->tr.search(std::string(val));   // <-- было: != -1
             cout << (found ? "TRUE" : "FALSE") << "\n";
         }
         else cout << "ERROR: tree '" << name << "' not found\n";
     }
-    
-    // 3. Проверка на полноту (вместо удаления TDEL)
+
+    // 3. Проверка на полноту
     else if (strcmp(cmd, "TCHECK") == 0 && n >= 1) {
         const char* name = (n >= 2) ? w[1] : "mytree";
         Entry* e = regFind(reg, name);
         if (e && e->type == 'T')
-            cout << (e->tr.isComplete() ? "TRUE" : "FALSE") << "\n";
+        cout << (e->tr.isComplete() ? "TRUE" : "FALSE") << "\n";
         else cout << "ERROR: tree '" << name << "' not found\n";
     }
-    
-    // 4. Обходы (чтение структуры)
+
+    // 4. Обходы
     else if (strcmp(cmd, "TPRE") == 0 && n >= 1) {
         const char* name = (n >= 2) ? w[1] : "mytree";
         Entry* e = regFind(reg, name);
@@ -298,9 +296,9 @@ bool processCommand(const char* line, Registry& reg, const char* filename) {
         const char* name = (n >= 2) ? w[1] : "mytree";
         Entry* e = regFind(reg, name);
         if (e && e->type == 'T') { e->tr.printPost(); }
-        else cout << "ERROR: tree '" << name << "' not found\n";
+        else cout << "ERROR: tree '" << name << "' not found\n";    
     }
-
+    
 
     // Общие 
     else if (strcmp(cmd, "PRINT") == 0) {

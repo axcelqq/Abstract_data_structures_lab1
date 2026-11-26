@@ -13,7 +13,7 @@ void push(Stack& st, const std::string& val) {     // добавление на 
     ++st.size;
 }
 
-std::string pop(Stack& st, bool* ok = nullptr) {    // извлечение с вершины (pop) — возвращает элемент
+std::string pop(Stack& st, bool* ok) {    // извлечение с вершины (pop) — возвращает элемент
     if (!st.top) {                                  // стек пуст
         if (ok) *ok = false;
         return "";

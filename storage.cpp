@@ -3,6 +3,7 @@
 #include <cstring>
 #include <iostream>
 #include <string>
+#include <vector>
 using namespace std;
 
 static const char* prefixOf(char t) {
@@ -67,10 +68,9 @@ void saveRegistry(const char* filename, Registry& r) {
                 first = false;
             }
         }
-        
         else if (cur->type == 'T') {
-            // сохраняем в порядке уровней (индексы 1..size)
-            for (int i = 1; i <= cur->tr.getSize(); i++) {
+            // Сохраняем дерево одной строкой через запятую, как и другие структуры
+            for (int i = 0; i < cur->tr.getSize(); i++) {
                 if (!first) f << ",";
                 f << cur->tr.getElement(i);
                 first = false;
@@ -141,7 +141,7 @@ void loadRegistry(const char* filename, Registry& r) {
             while (*s == ' ') s++;
             if (*s == 0) continue;
 
-            std::string v(s); // <--- ТЕПЕРЬ ЭТО СТРОКА, А НЕ ЧИСЛО!
+            std::string v(s); 
             
             if (type == 'M') addAtEnd(e->arr, v);
             else if (type == 'F') addTail(e->fl, v);
